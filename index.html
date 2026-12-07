@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Hash Compare &amp; Sample Files</title>
+<style>
+  :root {
+    --navy: #0d3b66;
+    --navy-dark: #092a4a;
+    --slate: #486581;
+    --green: #1e7e34;
+    --green-bg: #e6f4ea;
+    --green-border: #b7dfc2;
+    --amber: #8a5300;
+    --amber-bg: #fff4e0;
+    --amber-border: #f3d19c;
+    --red: #b71c1c;
+    --red-bg: #fdecea;
+    --red-border: #f5c6cb;
+    --blue-bg: #eaf3fc;
+    --blue-border: #bcd4ee;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d9e2ec;
+    --text: #102a43;
+    --muted: #52677d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header.app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #ffffff;
+    padding: 18px 24px;
+    box-shadow: 0 2px 10px rgba(13, 59, 102, 0.22);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.48rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .header-brand .subtitle {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #d7e4f2;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-toolkit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    color: var(--navy);
+    text-decoration: none;
+    border: 2px solid #ffffff;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .btn-toolkit:hover {
+    background: #e6f0fa;
+    transform: translateY(-1px);
+  }
+
+  .btn-toolkit-outline {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .btn-toolkit-outline:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Main */
+  main.app-main {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 24px auto 34px auto;
+    padding: 0 18px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(16, 42, 67, 0.06);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+  }
+
+  .tag-green {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+
+  .card-desc {
+    margin: 0 0 16px 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Sample File Download Cards */
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .file-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .file-label {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .file-name {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.85rem;
+    color: var(--slate);
+    word-break: break-all;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-download:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  /* Compare Tool */
+  .drop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .drop-box {
+    border: 2px dashed #9fb3c8;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .drop-box:hover:not(.is-locked), .drop-box.drag-over:not(.is-locked) {
+    border-color: var(--navy);
+    background: #edf4fb;
+  }
+
+  .drop-box.has-file {
+    border-style: solid;
+    border-color: var(--navy);
+    background: #f0f6fc;
+  }
+
+  .drop-box.is-locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .drop-box input[type="file"] {
+    display: none;
+  }
+
+  .drop-title {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+  }
+
+  .drop-hint {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .picked-info {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    word-break: break-word;
+    display: none;
+  }
+
+  .picked-info.show {
+    display: block;
+  }
+
+  /* Checkboxes */
+  .checks-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #f0f4f8;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .checks-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .checks-bar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .checks-bar input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+  }
+
+  .checks-bar input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #ffffff;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-navy { background: var(--navy); }
+  .btn-red { background: var(--red); }
+  .btn-gray { background: #6c757d; }
+
+  .privacy-note {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    margin-top: 14px;
+    display: none;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 14px;
+    background: #e4ebf2;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--navy), #2b6cb0);
+    transition: width 0.1s linear;
+  }
+
+  .progress-text {
+    margin-top: 5px;
+    font-size: 0.84rem;
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  /* Results */
+  .results-area {
+    margin-top: 20px;
+    display: none;
+  }
+
+  .results-area.show {
+    display: block;
+  }
+
+  .summary-box {
+    border-radius: 9px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+  }
+
+  .summary-box.all-same {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: #124d21;
+  }
+
+  .summary-box.mixed-warn {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: #633b00;
+  }
+
+  .summary-box.all-diff {
+    background: var(--blue-bg);
+    border-color: var(--blue-border);
+    color: #163252;
+  }
+
+  .summary-headline {
+    font-size: 1.04rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  .summary-files {
+    font-size: 0.86rem;
+    margin: 0 0 10px 0;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .summary-item {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .summary-item strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .summary-note {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* Individual Comparison Cards */
+  .compare-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cmp-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #f8fafc;
+  }
+
+  .cmp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .cmp-method {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .pill-same {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+
+  .pill-fooled {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+  }
+
+  .pill-diff {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+  }
+
+  .pill-single {
+    background: var(--blue-bg);
+    color: var(--navy);
+    border: 1px solid var(--blue-border);
+  }
+
+  .hash-entry {
+    margin-bottom: 10px;
+  }
+
+  .hash-entry:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .hash-who {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+
+  .hash-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hash-val {
+    flex: 1;
+    min-width: 200px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 10px;
+    word-break: break-all;
+    color: var(--text);
+  }
+
+  .btn-copy {
+    background: #e4ebf2;
+    color: var(--navy);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-copy:hover {
+    background: #d7e3ef;
+  }
+
+  .cmp-explain {
+    margin-top: 9px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  footer.app-footer {
+    background: #e8edf2;
+    border-top: 1px solid var(--border);
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #3c4b5a;
+  }
+
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .footer-contact-link {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .footer-contact-link:hover {
+    color: var(--navy-dark);
+  }
+
+  .footer-download-link {
+    background: none;
+    border: none;
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #102a43;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 9999;
+  }
+
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 680px) {
+    .file-grid, .drop-grid, .summary-grid { grid-template-columns: 1fr; }
+    .privacy-note { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <h1>File Hash Compare &amp; Sample Files</h1>
+      <p class="subtitle">Check MD5, SHA-1 &amp; SHA-256 codes and compare any two files right on your device</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-toolkit btn-toolkit-outline" id="btnDownloadOfflineHtml" title="Save a clean copy of this page on your computer to use anytime without internet">&#11015; Save Offline Copy (HTML)</button>
+      <a href="https://sangeethkgs.github.io/bsa-s63-toolkit/" target="_blank" rel="noopener noreferrer" class="btn-toolkit">BSA 63(4) Toolkit</a>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- SECTION 1: SHA-1 SAME HASH FILES -->
+  <section class="card">
+    <div class="card-header">
+      <h2>SHA-1 Same Hash Files</h2>
+      <span class="tag">2 Different PDFs &bull; Same SHA-1 Code</span>
+    </div>
+    <p class="card-desc">These two PDF files look different when opened, yet both give the exact same SHA-1 code.</p>
+
+    <div class="file-grid">
+      <div class="file-box">
+        <div>
+          <div class="file-label">SHA-1 Sample File 1 (PDF)</div>
+          <div class="file-name">sha1-file-1.pdf</div>
+        </div>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1YTVdGyMao85pIiI5IFW61zSYj8BuujjA" target="_blank" rel="noopener noreferrer" class="btn-download">&#11015; Download PDF File 1</a>
+      </div>
+
+      <div class="file-box">
+        <div>
+          <div class="file-label">SHA-1 Sample File 2 (PDF)</div>
+          <div class="file-name">sha1-file-2.pdf</div>
+        </div>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1oLtbSVPLoAhC5BziKh15DKngsu8ubR60" target="_blank" rel="noopener noreferrer" class="btn-download">&#11015; Download PDF File 2</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MD5 SAME HASH FILES -->
+  <section class="card">
+    <div class="card-header">
+      <h2>MD5 Same Hash Files</h2>
+      <span class="tag">2 Different Files &bull; Same MD5 Code</span>
+    </div>
+    <p class="card-desc">These two sample files (.ps) have different content inside, yet both give the exact same MD5 code.</p>
+
+    <div class="file-grid">
+      <div class="file-box">
+        <div>
+          <div class="file-label">MD5 Sample File 1 (.ps)</div>
+          <div class="file-name">md5-file-1.ps</div>
+        </div>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1ixEyIThnj_1S9BBjy3jw5gTn3FtE-jHH" target="_blank" rel="noopener noreferrer" class="btn-download">&#11015; Download File 1 (.ps)</a>
+      </div>
+
+      <div class="file-box">
+        <div>
+          <div class="file-label">MD5 Sample File 2 (.ps)</div>
+          <div class="file-name">md5-file-2.ps</div>
+        </div>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1ewQQrr2_hA-Euu9flvpMhUYIvLM_EI7H" target="_blank" rel="noopener noreferrer" class="btn-download">&#11015; Download File 2 (.ps)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPARE TWO FILES TOOL -->
+  <section class="card">
+    <div class="card-header">
+      <h2>Check &amp; Compare Two Files (MD5, SHA-1 &amp; SHA-256)</h2>
+      <span class="tag tag-green">Works Offline &bull; 100% Private</span>
+    </div>
+    <p class="card-desc">Choose two files below to compare their MD5, SHA-1, and SHA-256 codes side by side. You can also choose just one file to see its codes.</p>
+
+    <div class="drop-grid">
+      <div class="drop-box" id="dropBox1">
+        <input type="file" id="fileInput1">
+        <div class="drop-title">File 1</div>
+        <div class="drop-hint">Click to choose File 1 or drag &amp; drop it here</div>
+        <div class="picked-info" id="pickedInfo1"></div>
+      </div>
+
+      <div class="drop-box" id="dropBox2">
+        <input type="file" id="fileInput2">
+        <div class="drop-title">File 2 (Optional)</div>
+        <div class="drop-hint">Click to choose File 2 or drag &amp; drop it here</div>
+        <div class="picked-info" id="pickedInfo2"></div>
+      </div>
+    </div>
+
+    <div class="checks-bar">
+      <span class="checks-title">Choose checks to run:</span>
+      <label><input type="checkbox" id="chkMd5" checked> MD5 (Older)</label>
+      <label><input type="checkbox" id="chkSha1" checked> SHA-1 (Older)</label>
+      <label><input type="checkbox" id="chkSha256" checked> SHA-256 (Safer)</label>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-navy" id="btnCompare" disabled>Check &amp; Compare Files</button>
+      <button type="button" class="btn btn-red" id="btnCancel" disabled>Cancel</button>
+      <button type="button" class="btn btn-gray" id="btnClear">Clear</button>
+      <span class="privacy-note">Your files never leave your computer or phone.</span>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">Ready</div>
+    </div>
+
+    <div class="results-area" id="resultsArea">
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="compare-list" id="compareList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-inner">
+    <span><a href="https://sangeethkgs.github.io/bsa-s63-toolkit/" target="_blank" rel="noopener noreferrer" class="footer-contact-link">Section 63(4) BSA Toolkit</a></span>
+    <span>&bull;</span>
+    <span>Contact at <a href="mailto:sangeethkgs21@gmail.com" class="footer-contact-link">sangeethkgs21@gmail.com</a></span>
+    <span>&bull;</span>
+    <button type="button" class="footer-download-link" id="btnDownloadOfflineHtmlFooter">Save Offline Copy (HTML)</button>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Snapshot clean untouched HTML before any user interaction
+  var PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+  // =========================================================================
+  // 1. OFFLINE MD5, SHA-1 & SHA-256 ENGINES (NO INTERNET REQUIRED)
+  // =========================================================================
+  var MD5_S = [
+    7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+    5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+    4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+    6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21
+  ];
+
+  var MD5_K = new Uint32Array([
+    0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
+    0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
+    0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
+    0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
+    0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
+    0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
+    0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+    0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391
+  ]);
+
+  function StreamingMD5() {
+    this.a0 = 0x67452301;
+    this.b0 = 0xefcdab89;
+    this.c0 = 0x98badcfe;
+    this.d0 = 0x10325476;
+    this.buf = new Uint8Array(64);
+    this.bufLen = 0;
+    this.totalBytes = 0;
+    this.m = new Uint32Array(16);
+  }
+
+  StreamingMD5.prototype._compress = function (bytes, offset) {
+    var m = this.m;
+    var i, j;
+    for (i = 0; i < 16; i++) {
+      j = offset + (i << 2);
+      m[i] = (bytes[j] | (bytes[j + 1] << 8) | (bytes[j + 2] << 16) | (bytes[j + 3] << 24)) >>> 0;
+    }
+
+    var A = this.a0, B = this.b0, C = this.c0, D = this.d0;
+    for (i = 0; i < 64; i++) {
+      var F, g;
+      if (i < 16) {
+        F = ((B & C) | ((~B) & D)) >>> 0;
+        g = i;
+      } else if (i < 32) {
+        F = ((D & B) | ((~D) & C)) >>> 0;
+        g = (5 * i + 1) & 15;
+      } else if (i < 48) {
+        F = (B ^ C ^ D) >>> 0;
+        g = (3 * i + 5) & 15;
+      } else {
+        F = (C ^ (B | (~D))) >>> 0;
+        g = (7 * i) & 15;
+      }
+      F = (F + A + MD5_K[i] + m[g]) >>> 0;
+      A = D;
+      D = C;
+      C = B;
+      var s = MD5_S[i];
+      B = (B + (((F << s) | (F >>> (32 - s))) >>> 0)) >>> 0;
+    }
+
+    this.a0 = (this.a0 + A) >>> 0;
+    this.b0 = (this.b0 + B) >>> 0;
+    this.c0 = (this.c0 + C) >>> 0;
+    this.d0 = (this.d0 + D) >>> 0;
+  };
+
+  StreamingMD5.prototype.update = function (uint8) {
+    var len = uint8.length;
+    this.totalBytes += len;
+    var pos = 0;
+    if (this.bufLen > 0) {
+      var take = Math.min(64 - this.bufLen, len);
+      this.buf.set(uint8.subarray(0, take), this.bufLen);
+      this.bufLen += take;
+      pos += take;
+      if (this.bufLen === 64) {
+        this._compress(this.buf, 0);
+        this.bufLen = 0;
+      }
+    }
+    while (pos + 64 <= len) {
+      this._compress(uint8, pos);
+      pos += 64;
+    }
+    if (pos < len) {
+      var rem = len - pos;
+      this.buf.set(uint8.subarray(pos, len), 0);
+      this.bufLen = rem;
+    }
+  };
+
+  StreamingMD5.prototype.digestHex = function () {
+    var highBits = Math.floor(this.totalBytes / 0x20000000);
+    var lowBits = ((this.totalBytes & 0x1fffffff) * 8) >>> 0;
+
+    this.buf[this.bufLen++] = 0x80;
+    if (this.bufLen > 56) {
+      while (this.bufLen < 64) this.buf[this.bufLen++] = 0;
+      this._compress(this.buf, 0);
+      this.bufLen = 0;
+    }
+    while (this.bufLen < 56) this.buf[this.bufLen++] = 0;
+
+    this.buf[56] = lowBits & 0xff;
+    this.buf[57] = (lowBits >>> 8) & 0xff;
+    this.buf[58] = (lowBits >>> 16) & 0xff;
+    this.buf[59] = (lowBits >>> 24) & 0xff;
+    this.buf[60] = highBits & 0xff;
+    this.buf[61] = (highBits >>> 8) & 0xff;
+    this.buf[62] = (highBits >>> 16) & 0xff;
+    this.buf[63] = (highBits >>> 24) & 0xff;
+
+    this._compress(this.buf, 0);
+
+    var words = [this.a0, this.b0, this.c0, this.d0];
+    var out = "";
+    for (var i = 0; i < 4; i++) {
+      var w = words[i];
+      for (var b = 0; b < 4; b++) {
+        var h = ((w >>> (b * 8)) & 0xff).toString(16);
+        out += h.length === 1 ? "0" + h : h;
+      }
+    }
+    return out;
+  };
+
+  function StreamingSHA1() {
+    this.h0 = 0x67452301;
+    this.h1 = 0xefcdab89;
+    this.h2 = 0x98badcfe;
+    this.h3 = 0x10325476;
+    this.h4 = 0xc3d2e1f0;
+    this.buf = new Uint8Array(64);
+    this.bufLen = 0;
+    this.totalBytes = 0;
+    this.w = new Uint32Array(80);
+  }
+
+  StreamingSHA1.prototype._compress = function (bytes, offset) {
+    var w = this.w;
+    var i, j;
+    for (i = 0; i < 16; i++) {
+      j = offset + (i << 2);
+      w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+    }
+    for (i = 16; i < 80; i++) {
+      var x = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]) >>> 0;
+      w[i] = ((x << 1) | (x >>> 31)) >>> 0;
+    }
+
+    var a = this.h0, b = this.h1, c = this.h2, d = this.h3, e = this.h4;
+    for (i = 0; i < 80; i++) {
+      var f, k;
+      if (i < 20) {
+        f = ((b & c) | ((~b) & d)) >>> 0;
+        k = 0x5a827999;
+      } else if (i < 40) {
+        f = (b ^ c ^ d) >>> 0;
+        k = 0x6ed9eba1;
+      } else if (i < 60) {
+        f = ((b & c) | (b & d) | (c & d)) >>> 0;
+        k = 0x8f1bbcdc;
+      } else {
+        f = (b ^ c ^ d) >>> 0;
+        k = 0xca62c1d6;
+      }
+      var temp = ((((a << 5) | (a >>> 27)) >>> 0) + f + e + k + w[i]) >>> 0;
+      e = d;
+      d = c;
+      c = ((b << 30) | (b >>> 2)) >>> 0;
+      b = a;
+      a = temp;
+    }
+
+    this.h0 = (this.h0 + a) >>> 0;
+    this.h1 = (this.h1 + b) >>> 0;
+    this.h2 = (this.h2 + c) >>> 0;
+    this.h3 = (this.h3 + d) >>> 0;
+    this.h4 = (this.h4 + e) >>> 0;
+  };
+
+  StreamingSHA1.prototype.update = function (uint8) {
+    var len = uint8.length;
+    this.totalBytes += len;
+    var pos = 0;
+    if (this.bufLen > 0) {
+      var take = Math.min(64 - this.bufLen, len);
+      this.buf.set(uint8.subarray(0, take), this.bufLen);
+      this.bufLen += take;
+      pos += take;
+      if (this.bufLen === 64) {
+        this._compress(this.buf, 0);
+        this.bufLen = 0;
+      }
+    }
+    while (pos + 64 <= len) {
+      this._compress(uint8, pos);
+      pos += 64;
+    }
+    if (pos < len) {
+      var rem = len - pos;
+      this.buf.set(uint8.subarray(pos, len), 0);
+      this.bufLen = rem;
+    }
+  };
+
+  StreamingSHA1.prototype.digestHex = function () {
+    var highBits = Math.floor(this.totalBytes / 0x20000000);
+    var lowBits = ((this.totalBytes & 0x1fffffff) * 8) >>> 0;
+
+    this.buf[this.bufLen++] = 0x80;
+    if (this.bufLen > 56) {
+      while (this.bufLen < 64) this.buf[this.bufLen++] = 0;
+      this._compress(this.buf, 0);
+      this.bufLen = 0;
+    }
+    while (this.bufLen < 56) this.buf[this.bufLen++] = 0;
+
+    this.buf[56] = (highBits >>> 24) & 0xff;
+    this.buf[57] = (highBits >>> 16) & 0xff;
+    this.buf[58] = (highBits >>> 8) & 0xff;
+    this.buf[59] = highBits & 0xff;
+    this.buf[60] = (lowBits >>> 24) & 0xff;
+    this.buf[61] = (lowBits >>> 16) & 0xff;
+    this.buf[62] = (lowBits >>> 8) & 0xff;
+    this.buf[63] = lowBits & 0xff;
+
+    this._compress(this.buf, 0);
+
+    var words = [this.h0, this.h1, this.h2, this.h3, this.h4];
+    var hex = "";
+    for (var i = 0; i < 5; i++) {
+      var s = words[i].toString(16);
+      while (s.length < 8) s = "0" + s;
+      hex += s;
+    }
+    return hex;
+  };
+
+  var SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function StreamingSHA256() {
+    this.h0 = 0x6a09e667;
+    this.h1 = 0xbb67ae85;
+    this.h2 = 0x3c6ef372;
+    this.h3 = 0xa54ff53a;
+    this.h4 = 0x510e527f;
+    this.h5 = 0x9b05688c;
+    this.h6 = 0x1f83d9ab;
+    this.h7 = 0x5be0cd19;
+    this.buf = new Uint8Array(64);
+    this.bufLen = 0;
+    this.totalBytes = 0;
+    this.w = new Uint32Array(64);
+  }
+
+  StreamingSHA256.prototype._compress = function (bytes, offset) {
+    var w = this.w;
+    var i, j;
+    for (i = 0; i < 16; i++) {
+      j = offset + (i << 2);
+      w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+    }
+    for (i = 16; i < 64; i++) {
+      var w15 = w[i - 15];
+      var w2 = w[i - 2];
+      var s0 = (((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3)) >>> 0;
+      var s1 = (((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10)) >>> 0;
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+
+    var a = this.h0, b = this.h1, c = this.h2, d = this.h3;
+    var e = this.h4, f = this.h5, g = this.h6, h = this.h7;
+
+    for (i = 0; i < 64; i++) {
+      var S1 = (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) >>> 0;
+      var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+      var t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+      var S0 = (((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) >>> 0;
+      var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      var t2 = (S0 + maj) >>> 0;
+
+      h = g; g = f; f = e;
+      e = (d + t1) >>> 0;
+      d = c; c = b; b = a;
+      a = (t1 + t2) >>> 0;
+    }
+
+    this.h0 = (this.h0 + a) >>> 0;
+    this.h1 = (this.h1 + b) >>> 0;
+    this.h2 = (this.h2 + c) >>> 0;
+    this.h3 = (this.h3 + d) >>> 0;
+    this.h4 = (this.h4 + e) >>> 0;
+    this.h5 = (this.h5 + f) >>> 0;
+    this.h6 = (this.h6 + g) >>> 0;
+    this.h7 = (this.h7 + h) >>> 0;
+  };
+
+  StreamingSHA256.prototype.update = function (uint8) {
+    var len = uint8.length;
+    this.totalBytes += len;
+    var pos = 0;
+    if (this.bufLen > 0) {
+      var take = Math.min(64 - this.bufLen, len);
+      this.buf.set(uint8.subarray(0, take), this.bufLen);
+      this.bufLen += take;
+      pos += take;
+      if (this.bufLen === 64) {
+        this._compress(this.buf, 0);
+        this.bufLen = 0;
+      }
+    }
+    while (pos + 64 <= len) {
+      this._compress(uint8, pos);
+      pos += 64;
+    }
+    if (pos < len) {
+      var rem = len - pos;
+      this.buf.set(uint8.subarray(pos, len), 0);
+      this.bufLen = rem;
+    }
+  };
+
+  StreamingSHA256.prototype.digestHex = function () {
+    var highBits = Math.floor(this.totalBytes / 0x20000000);
+    var lowBits = ((this.totalBytes & 0x1fffffff) * 8) >>> 0;
+
+    this.buf[this.bufLen++] = 0x80;
+    if (this.bufLen > 56) {
+      while (this.bufLen < 64) this.buf[this.bufLen++] = 0;
+      this._compress(this.buf, 0);
+      this.bufLen = 0;
+    }
+    while (this.bufLen < 56) this.buf[this.bufLen++] = 0;
+
+    this.buf[56] = (highBits >>> 24) & 0xff;
+    this.buf[57] = (highBits >>> 16) & 0xff;
+    this.buf[58] = (highBits >>> 8) & 0xff;
+    this.buf[59] = highBits & 0xff;
+    this.buf[60] = (lowBits >>> 24) & 0xff;
+    this.buf[61] = (lowBits >>> 16) & 0xff;
+    this.buf[62] = (lowBits >>> 8) & 0xff;
+    this.buf[63] = lowBits & 0xff;
+
+    this._compress(this.buf, 0);
+
+    var words = [this.h0, this.h1, this.h2, this.h3, this.h4, this.h5, this.h6, this.h7];
+    var hex = "";
+    for (var i = 0; i < 8; i++) {
+      var s = words[i].toString(16);
+      while (s.length < 8) s = "0" + s;
+      hex += s;
+    }
+    return hex;
+  };
+
+  // Hash one file with selected methods in a single pass with cancel support
+  async function hashFileSinglePass(file, opts, onChunkProgress, cancelState) {
+    var CHUNK_SIZE = 4 * 1024 * 1024; // 4 MB
+    var md5 = opts.md5 ? new StreamingMD5() : null;
+    var sha1 = opts.sha1 ? new StreamingSHA1() : null;
+    var sha256 = opts.sha256 ? new StreamingSHA256() : null;
+
+    var total = file.size;
+    var offset = 0;
+
+    if (cancelState.cancelled) throw new Error("CANCELLED");
+
+    if (total === 0) {
+      onChunkProgress(1);
+    } else {
+      while (offset < total) {
+        if (cancelState.cancelled) throw new Error("CANCELLED");
+        var end = Math.min(offset + CHUNK_SIZE, total);
+        var ab = await file.slice(offset, end).arrayBuffer();
+        if (cancelState.cancelled) throw new Error("CANCELLED");
+        var view = new Uint8Array(ab);
+        if (md5) md5.update(view);
+        if (sha1) sha1.update(view);
+        if (sha256) sha256.update(view);
+        offset = end;
+        onChunkProgress(offset / total);
+        await new Promise(function (resolve) { setTimeout(resolve, 0); });
+      }
+    }
+
+    if (cancelState.cancelled) throw new Error("CANCELLED");
+
+    return {
+      md5: md5 ? md5.digestHex() : null,
+      sha1: sha1 ? sha1.digestHex() : null,
+      sha256: sha256 ? sha256.digestHex() : null
+    };
+  }
+
+  // =========================================================================
+  // 2. UI HELPERS & STATE
+  // =========================================================================
+  function $(id) { return document.getElementById(id); }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatSize(bytes) {
+    if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return bytes + " B";
+  }
+
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Code copied.");
+    } catch (e) {
+      showToast("Please select and copy the code manually.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text)
+        .then(function () { showToast("Code copied."); })
+        .catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function downloadSelfHtml() {
+    var blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "File_Hash_Compare_Offline.html";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 200);
+    showToast("Saved offline copy: File_Hash_Compare_Offline.html");
+  }
+
+  $("btnDownloadOfflineHtml").addEventListener("click", downloadSelfHtml);
+  $("btnDownloadOfflineHtmlFooter").addEventListener("click", downloadSelfHtml);
+
+  var file1 = null;
+  var file2 = null;
+  var isRunning = false;
+  var cancelState = { cancelled: false };
+
+  function setBusy(running) {
+    isRunning = running;
+    $("dropBox1").classList.toggle("is-locked", running);
+    $("dropBox2").classList.toggle("is-locked", running);
+    $("fileInput1").disabled = running;
+    $("fileInput2").disabled = running;
+    $("chkMd5").disabled = running;
+    $("chkSha1").disabled = running;
+    $("chkSha256").disabled = running;
+    $("btnClear").disabled = running;
+    $("btnCancel").disabled = !running;
+    if (running) {
+      $("btnCompare").disabled = true;
+    } else {
+      updateButtonState();
+    }
+  }
+
+  function updateButtonState() {
+    var anyCheck = $("chkMd5").checked || $("chkSha1").checked || $("chkSha256").checked;
+    var hasAnyFile = !!(file1 || file2);
+    $("btnCompare").disabled = isRunning || !(anyCheck && hasAnyFile);
+
+    if (file1 && file2) {
+      $("btnCompare").textContent = "Compare Both Files";
+    } else if (file1 || file2) {
+      $("btnCompare").textContent = "Check Selected File";
+    } else {
+      $("btnCompare").textContent = "Check & Compare Files";
+    }
+  }
+
+  function bindFilePicker(boxId, inputId, infoId, slot) {
+    var box = $(boxId);
+    var input = $(inputId);
+    var info = $(infoId);
+
+    function applyFile(f) {
+      if (isRunning) return;
+      if (slot === 1) file1 = f; else file2 = f;
+      box.classList.add("has-file");
+      info.innerHTML = "<strong>" + escapeHtml(f.name) + "</strong><br>Size: " + formatSize(f.size);
+      info.classList.add("show");
+      $("resultsArea").classList.remove("show");
+      updateButtonState();
+    }
+
+    box.addEventListener("click", function (e) {
+      if (isRunning) return;
+      if (e.target !== input) {
+        input.click();
+      }
+    });
+
+    input.addEventListener("change", function () {
+      if (input.files && input.files[0]) applyFile(input.files[0]);
+    });
+
+    box.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      if (!isRunning) box.classList.add("drag-over");
+    });
+
+    box.addEventListener("dragleave", function () {
+      box.classList.remove("drag-over");
+    });
+
+    box.addEventListener("drop", function (e) {
+      e.preventDefault();
+      box.classList.remove("drag-over");
+      if (isRunning) return;
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        applyFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
+
+  bindFilePicker("dropBox1", "fileInput1", "pickedInfo1", 1);
+  bindFilePicker("dropBox2", "fileInput2", "pickedInfo2", 2);
+
+  $("chkMd5").addEventListener("change", updateButtonState);
+  $("chkSha1").addEventListener("change", updateButtonState);
+  $("chkSha256").addEventListener("change", updateButtonState);
+
+  $("btnCancel").addEventListener("click", function () {
+    if (isRunning) {
+      cancelState.cancelled = true;
+      $("btnCancel").disabled = true;
+      $("progressText").textContent = "Stopping...";
+    }
+  });
+
+  $("btnClear").addEventListener("click", function () {
+    if (isRunning) return;
+    file1 = null;
+    file2 = null;
+    $("fileInput1").value = "";
+    $("fileInput2").value = "";
+    $("dropBox1").classList.remove("has-file");
+    $("dropBox2").classList.remove("has-file");
+    $("pickedInfo1").classList.remove("show");
+    $("pickedInfo2").classList.remove("show");
+    $("progressWrap").style.display = "none";
+    $("resultsArea").classList.remove("show");
+    updateButtonState();
+  });
+
+  // =========================================================================
+  // 3. COMPARE & RENDER PLAIN-ENGLISH RESULTS
+  // =========================================================================
+  $("btnCompare").addEventListener("click", async function () {
+    if (isRunning) return;
+    var opts = {
+      md5: $("chkMd5").checked,
+      sha1: $("chkSha1").checked,
+      sha256: $("chkSha256").checked
+    };
+    if (!opts.md5 && !opts.sha1 && !opts.sha256) {
+      alert("Please tick at least one check (MD5, SHA-1, or SHA-256).");
+      return;
+    }
+    if (!file1 && !file2) return;
+
+    cancelState = { cancelled: false };
+    setBusy(true);
+    $("resultsArea").classList.remove("show");
+    $("progressWrap").style.display = "block";
+    $("progressFill").style.width = "0%";
+    $("progressText").textContent = "Reading files on your device...";
+
+    try {
+      if (file1 && file2) {
+        var internalOpts = {
+          md5: opts.md5,
+          sha1: opts.sha1,
+          sha256: true
+        };
+
+        var res1 = await hashFileSinglePass(file1, internalOpts, function (frac) {
+          var pct = Math.floor(frac * 50);
+          $("progressFill").style.width = pct + "%";
+          $("progressText").textContent = "Checking " + file1.name + "... " + pct + "%";
+        }, cancelState);
+
+        var res2 = await hashFileSinglePass(file2, internalOpts, function (frac) {
+          var pct = 50 + Math.floor(frac * 50);
+          $("progressFill").style.width = pct + "%";
+          $("progressText").textContent = "Checking " + file2.name + "... " + pct + "%";
+        }, cancelState);
+
+        $("progressFill").style.width = "100%";
+        $("progressText").textContent = "Done!";
+        renderComparison(opts, res1, res2);
+      } else {
+        var singleFile = file1 || file2;
+        var singleLabel = file1 ? "File 1" : "File 2";
+        var resSingle = await hashFileSinglePass(singleFile, opts, function (frac) {
+          var pct = Math.floor(frac * 100);
+          $("progressFill").style.width = pct + "%";
+          $("progressText").textContent = "Checking " + singleFile.name + "... " + pct + "%";
+        }, cancelState);
+
+        $("progressFill").style.width = "100%";
+        $("progressText").textContent = "Done!";
+        renderSingleFile(opts, singleFile, singleLabel, resSingle);
+      }
+    } catch (err) {
+      if (err && err.message === "CANCELLED") {
+        $("progressText").textContent = "Check cancelled.";
+      } else {
+        $("progressText").textContent = "Could not read file. Please try again.";
+      }
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  function renderSingleFile(opts, file, label, res) {
+    var summary = $("summaryBox");
+    summary.className = "summary-box all-diff";
+    summary.innerHTML =
+      '<p class="summary-headline">Results for ' + escapeHtml(file.name) + ' (' + formatSize(file.size) + ')</p>' +
+      '<p class="summary-note">Tip: Choose a second file above and click <strong>Compare Both Files</strong> to see what is the same and what is different.</p>';
+
+    var methods = [
+      { key: "md5", title: "MD5 (Older Method)" },
+      { key: "sha1", title: "SHA-1 (Older Method)" },
+      { key: "sha256", title: "SHA-256 (Safer Method)" }
+    ];
+
+    var html = "";
+    methods.forEach(function (m) {
+      if (!opts[m.key]) return;
+      var val = res[m.key];
+      html +=
+        '<div class="cmp-card">' +
+          '<div class="cmp-top">' +
+            '<span class="cmp-method">' + m.title + '</span>' +
+            '<span class="status-pill pill-single">CHECKED</span>' +
+          '</div>' +
+          '<div class="hash-entry">' +
+            '<div class="hash-who">' + label + ' &mdash; ' + escapeHtml(file.name) + '</div>' +
+            '<div class="hash-row">' +
+              '<span class="hash-val">' + val + '</span>' +
+              '<button type="button" class="btn-copy" data-copy="' + val + '">Copy</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    });
+
+    $("compareList").innerHTML = html;
+    bindCopyButtons();
+    $("resultsArea").classList.add("show");
+  }
+
+  function renderComparison(opts, res1, res2) {
+    var filesTrulyIdentical = (res1.sha256 === res2.sha256) && (file1.size === file2.size);
+    var sameList = [];
+    var diffList = [];
+
+    var methods = [
+      { key: "md5", shortName: "MD5", title: "MD5 (Older Method)" },
+      { key: "sha1", shortName: "SHA-1", title: "SHA-1 (Older Method)" },
+      { key: "sha256", shortName: "SHA-256", title: "SHA-256 (Safer Method)" }
+    ];
+
+    methods.forEach(function (m) {
+      if (!opts[m.key]) return;
+      if (res1[m.key] === res2[m.key]) {
+        sameList.push(m.shortName);
+      } else {
+        diffList.push(m.shortName);
+      }
+    });
+
+    var sameItems = sameList.map(function (n) { return n + " code"; });
+    var diffItems = diffList.map(function (n) { return n + " code"; });
+
+    if (file1.size === file2.size) {
+      sameItems.push("File size (" + formatSize(file1.size) + ")");
+    } else {
+      diffItems.push("File size (" + formatSize(file1.size) + " vs " + formatSize(file2.size) + ")");
+    }
+
+    var olderFooled = !filesTrulyIdentical && (
+      (opts.md5 && res1.md5 === res2.md5) ||
+      (opts.sha1 && res1.sha1 === res2.sha1)
+    );
+
+    var summaryClass = "all-diff";
+    var headline = "";
+    var explanation = "";
+
+    if (filesTrulyIdentical) {
+      summaryClass = "all-same";
+      headline = "Both files are exact copies of each other.";
+      explanation = "Every checked code matches, and the contents of both files are completely identical.";
+    } else if (olderFooled) {
+      var fooledNames = [];
+      if (opts.md5 && res1.md5 === res2.md5) fooledNames.push("MD5");
+      if (opts.sha1 && res1.sha1 === res2.sha1) fooledNames.push("SHA-1");
+      summaryClass = "mixed-warn";
+      headline = "Warning: These are TWO DIFFERENT files, but " + fooledNames.join(" & ") + " gave them the SAME code!";
+      explanation = opts.sha256
+        ? "Even though " + fooledNames.join(" and ") + " mistakenly treated both files as the same, SHA-256 immediately caught that the two files are different. That is why SHA-256 is safer for evidence."
+        : "These two files are actually different inside, even though " + fooledNames.join(" and ") + " gave them the exact same code. Tick SHA-256 above and compare again to see SHA-256 catch the difference.";
+    } else {
+      summaryClass = "all-diff";
+      headline = "These are two different files.";
+      explanation = "None of the checked codes match — every selected check shows that the two files are different.";
+    }
+
+    var summary = $("summaryBox");
+    summary.className = "summary-box " + summaryClass;
+    summary.innerHTML =
+      '<p class="summary-headline">' + escapeHtml(headline) + '</p>' +
+      '<p class="summary-files"><strong>File 1:</strong> ' + escapeHtml(file1.name) + ' (' + formatSize(file1.size) + ') &nbsp;&bull;&nbsp; <strong>File 2:</strong> ' + escapeHtml(file2.name) + ' (' + formatSize(file2.size) + ')</p>' +
+      '<div class="summary-grid">' +
+        '<div class="summary-item">' +
+          '<strong>What is the SAME</strong>' +
+          (sameItems.length ? escapeHtml(sameItems.join(", ")) : "Nothing matches") +
+        '</div>' +
+        '<div class="summary-item">' +
+          '<strong>What is DIFFERENT</strong>' +
+          (diffItems.length ? escapeHtml(diffItems.join(", ")) : "Nothing — both files are identical") +
+        '</div>' +
+      '</div>' +
+      '<p class="summary-note">' + escapeHtml(explanation) + '</p>';
+
+    var html = "";
+    methods.forEach(function (m) {
+      if (!opts[m.key]) return;
+      var v1 = res1[m.key];
+      var v2 = res2[m.key];
+      var isSame = (v1 === v2);
+
+      var pillClass, pillText, explainText;
+      if (isSame && filesTrulyIdentical) {
+        pillClass = "pill-same";
+        pillText = "SAME";
+        explainText = m.shortName + " gave the same code because both files are identical.";
+      } else if (isSame && !filesTrulyIdentical) {
+        pillClass = "pill-fooled";
+        pillText = "SAME CODE (FILES ARE DIFFERENT!)";
+        explainText = m.shortName + " was fooled — it gave the exact same code even though " + file1.name + " and " + file2.name + " are different files.";
+      } else {
+        pillClass = "pill-diff";
+        pillText = "DIFFERENT";
+        explainText = m.shortName + " correctly gave two different codes for " + file1.name + " and " + file2.name + ".";
+      }
+
+      html +=
+        '<div class="cmp-card">' +
+          '<div class="cmp-top">' +
+            '<span class="cmp-method">' + m.title + '</span>' +
+            '<span class="status-pill ' + pillClass + '">' + pillText + '</span>' +
+          '</div>' +
+          '<div class="hash-entry">' +
+            '<div class="hash-who">File 1 &mdash; ' + escapeHtml(file1.name) + '</div>' +
+            '<div class="hash-row">' +
+              '<span class="hash-val">' + v1 + '</span>' +
+              '<button type="button" class="btn-copy" data-copy="' + v1 + '">Copy</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hash-entry">' +
+            '<div class="hash-who">File 2 &mdash; ' + escapeHtml(file2.name) + '</div>' +
+            '<div class="hash-row">' +
+              '<span class="hash-val">' + v2 + '</span>' +
+              '<button type="button" class="btn-copy" data-copy="' + v2 + '">Copy</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cmp-explain">' + escapeHtml(explainText) + '</div>' +
+        '</div>';
+    });
+
+    $("compareList").innerHTML = html;
+    bindCopyButtons();
+    $("resultsArea").classList.add("show");
+  }
+
+  function bindCopyButtons() {
+    document.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(btn.getAttribute("data-copy"));
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
